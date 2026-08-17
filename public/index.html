@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YAMP — Yet Another Media Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- 로그인 오버레이 -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-mark">
+      <span class="login-mark-ring"></span>
+      <span class="login-mark-dot"></span>
+    </div>
+    <h1>YAMP</h1>
+    <p class="login-tagline">Yet Another Media Player</p>
+    <p class="login-sub">계속하려면 비밀번호를 입력하세요</p>
+    <form id="login-form">
+      <input type="password" id="password-input" placeholder="비밀번호" autocomplete="current-password" autofocus />
+      <button type="submit">입장하기</button>
+    </form>
+    <p id="login-error" class="login-error"></p>
+  </div>
+</div>
+
+<!-- 앱 본체 -->
+<div id="app" class="app hidden">
+
+  <header class="topbar">
+    <button id="menu-btn" class="icon-btn" aria-label="메뉴 열기">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="brand" id="brand-home">
+      <span class="brand-mark"></span>
+      <span class="brand-name">YAMP</span>
+    </div>
+    <nav id="breadcrumb" class="breadcrumb"></nav>
+    <div id="search-bar" class="search-bar hidden">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="search-input" placeholder="파일명으로 검색..." autocomplete="off" />
+      <button id="search-clear" class="search-clear" aria-label="검색 지우기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <button id="search-btn" class="icon-btn" title="검색">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button id="history-btn" class="icon-btn" title="시청 기록">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="rescan-btn" class="icon-btn" title="새로고침 / 다시 스캔">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="logout-btn" class="icon-btn" title="로그아웃">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- 사이드바 -->
+    <aside id="sidebar" class="sidebar">
+      <div id="favorites-section" class="hidden">
+        <div class="sidebar-head">즐겨찾기</div>
+        <div id="favorites-list" class="folder-tree"></div>
+      </div>
+      <div class="sidebar-head">라이브러리</div>
+      <div class="folder-tree">
+        <div id="recent-nav" class="favorites-list-row">
+          <span class="folder-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 9a8.5 8.5 0 1 1-.9 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 5v4.2H6.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="folder-name">최근 추가된 항목</span>
+        </div>
+      </div>
+      <div class="sidebar-head">폴더</div>
+      <div id="folder-tree" class="folder-tree"></div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="main-content" class="main-content">
+      <div id="home-controls" class="home-controls hidden">
+        <button id="filter-long" class="filter-chip" data-active="false">10분 이상</button>
+      </div>
+      <div id="folder-controls" class="home-controls hidden">
+        <button class="filter-chip sort-chip" data-sort="name" data-active="true">이름순</button>
+        <button class="filter-chip sort-chip" data-sort="date" data-active="false">최신순</button>
+        <button class="filter-chip sort-chip" data-sort="duration" data-active="false">길이순</button>
+      </div>
+      <div id="status-bar" class="status-bar hidden"></div>
+      <section id="section-title" class="section-title">둘러보기</section>
+      <div id="grid" class="grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <p>표시할 영상이 없습니다.</p>
+      </div>
+      <div id="more-controls" class="more-controls hidden">
+        <button id="more-btn" class="more-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          새로운 영상 보기
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 영상 재생 모달 -->
+<div id="player-modal" class="player-modal hidden">
+  <div class="player-backdrop"></div>
+  <div class="player-box">
+    <button id="player-close" class="player-close" aria-label="닫기">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <video id="player-video" controls autoplay></video>
+    <div class="player-info">
+      <h2 id="player-title"></h2>
+      <p id="player-meta"></p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

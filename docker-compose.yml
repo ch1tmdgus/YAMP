@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  yamp:
+    build: .
+    container_name: yamp
+    restart: unless-stopped
+    ports:
+      # http://NAS주소:6969 로 접속하게 됩니다. 필요하면 왼쪽 숫자만 바꾸세요.
+      - "6969:3000"
+    environment:
+      # 비밀번호로 보호하고 싶으면 원하는 값을 입력하세요. 비워두면(주석 처리하거나 빈 문자열)
+      # 로그인 화면 없이 누구나 바로 접속할 수 있습니다.
+      - PASSWORD=
+      - MEDIA_ROOT=/media
+      - DATA_DIR=/app/data
+      # 자동 재스캔 주기 (분). 값이 클수록 NAS 부하가 적습니다.
+      - SCAN_INTERVAL_MIN=30
+      # 썸네일/재생시간 추출을 동시에 몇 개까지 처리할지. NAS 사양이 낮으면 2~3으로 낮추세요.
+      - META_CONCURRENCY=4
+      # 사용자가 보지 않는 영상도 백그라운드에서 미리 캐싱할 때 쓰는 동시성 (낮게 유지 권장)
+      - BACKGROUND_CONCURRENCY=2
+    volumes:
+      # ⬇️ 왼쪽 경로를 실제 영상이 있는 NAS 폴더로 바꿔주세요 (예: /volume1/video)
+      - /volume1/video:/media:ro
+      # 인덱스/썸네일 캐시를 저장할 폴더 (재시작해도 유지됨)
+      - ./data:/app/data
