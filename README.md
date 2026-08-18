@@ -1,3 +1,5 @@
+<div align="center">
+
 # YAMP — Yet Another Media Player
 
 쉽게 배포할 수 있는 Docker기반 웹 영상 재생 플랫폼
@@ -110,3 +112,5 @@ yamp/
 ## 라이선스
 
 MIT — `LICENSE` 파일을 참고하세요.
+
+</div>
