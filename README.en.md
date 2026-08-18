@@ -25,20 +25,20 @@
 
 ---
 
-## ✨ Features
+## Features
 
 <div align="center">
 
 | Feature | Description |
 |:---:|:---|
-| 🏠 **Home screen** | Randomly suggested video thumbnails, filenames, and durations from your whole library<br>A "10+ minutes" filter and "show unwatched only" mode to keep discovering new content |
-| 🆕 **Recently added** | Browse files in the order they were added |
-| 🔍 **Search** | Search the whole library by filename or folder path |
-| 📁 **Folder browsing** | Navigate the folder structure from the ☰ sidebar<br>Sort by name / date / duration within a folder |
-| ⭐ **Folder favorites** | Stored server-side, synced across every device you log in from |
-| ▶️ **Watch history + resume** | Reopening a video resumes from where you left off<br>Progress bar shown on thumbnails |
-| ⚙️ **Background caching** | The server pre-computes thumbnails/durations for the whole library<br>Loading gets noticeably faster over time |
-| 🔒 **Optional password protection** | Turn it on or off as needed |
+| **Home screen** | Randomly suggested video thumbnails, filenames, and durations from your whole library<br>A "10+ minutes" filter and "show unwatched only" mode to keep discovering new content |
+| **Recently added** | Browse files in the order they were added |
+| **Search** | Search the whole library by filename or folder path |
+| **Folder browsing** | Navigate the folder structure from the ☰ sidebar<br>Sort by name / date / duration within a folder |
+| **Folder favorites** | Stored server-side, synced across every device you log in from |
+| **Watch history + resume** | Reopening a video resumes from where you left off<br>Progress bar shown on thumbnails |
+| **Background caching** | The server pre-computes thumbnails/durations for the whole library<br>Loading gets noticeably faster over time |
+| **Optional password protection** | Turn it on or off as needed |
 
 </div>
 
@@ -66,7 +66,7 @@ ports:
 environment:
   - PASSWORD=            # Set a value to require a password. Leave blank for no login.
 volumes:
-  - /volume1/video:/media:ro   # ⬅️ Replace with your actual video folder path
+  - /volume1/video:/media:ro   # Replace with your actual video folder path
 ```
 
 | Setting | Description |
